@@ -93,6 +93,8 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
           onDayChanged: (value) => setState(() => _dailyDay = value),
         ),
         const SizedBox(height: 28),
+        const SectionHeader(title: 'وضعیت ماهانه بار تفکیکی'),
+        const SizedBox(height: 10),
         _MonthSelector(
           statuses: statuses,
           selected: selected,
@@ -104,9 +106,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
           style: Theme.of(context).textTheme.bodySmall
               ?.copyWith(color: AppColors.mutedText),
         ),
-        const SizedBox(height: 24),
-        const SectionHeader(title: 'وضعیت ماهانه بار تفکیکی'),
-        const SizedBox(height: 10),
+        const SizedBox(height: 14),
         _StatisticsDetailCard(
           title: 'وضعیت بار مشتری',
           icon: Icons.local_shipping_outlined,

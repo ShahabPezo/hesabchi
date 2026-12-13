@@ -515,6 +515,7 @@ class Customer {
     required this.phones,
     required this.balance,
     required this.updatedAt,
+    this.hasMissingAmount = false,
   });
 
   final String id;
@@ -525,6 +526,8 @@ class Customer {
   final List<String> phones;
   final int balance;
   final DateTime updatedAt;
+  // «نبود مبلغ داره»؛ فیلد افزایشی HCH. اگر کلید نبود (فایل قدیمی) false فرض می‌شود.
+  final bool hasMissingAmount;
 
   factory Customer.fromJson(Map<String, dynamic> json) {
     final phone = _optionalText(json['phone']);
@@ -547,6 +550,7 @@ class Customer {
       phones: phones,
       balance: _requiredInteger(json, 'balance', scope: 'مشتری'),
       updatedAt: _requiredDate(json, 'updatedAt', scope: 'مشتری'),
+      hasMissingAmount: json['hasMissingAmount'] == true,
     );
   }
 }
@@ -1222,6 +1226,43 @@ String normalizeChequeStatus(String status, String direction) {
   }
 }
 
+/// ردیف «نبود مبلغ» (ورود بار بدون مبلغ بار). این ردیف‌ها در `invoices` نمی‌آیند
+/// و فقط برای وزن‌های «وضعیت روزانه کارتن» لازم‌اند. فیلد افزایشی HCH است.
+class MissingAmountEntry {
+  const MissingAmountEntry({
+    required this.id,
+    required this.customerId,
+    required this.customerName,
+    required this.date,
+    required this.title,
+    required this.grossWeightKg,
+    required this.netWeightKg,
+  });
+
+  final String id;
+  final String customerId;
+  final String customerName;
+  final DateTime date;
+  final String title;
+  final num grossWeightKg;
+  final num netWeightKg;
+
+  factory MissingAmountEntry.fromJson(Map<String, dynamic> json) {
+    const scope = 'ردیف نبود مبلغ';
+    return MissingAmountEntry(
+      id: _optionalText(json['id']),
+      customerId: _optionalText(json['customerId']),
+      customerName: _optionalText(json['customerName']),
+      date: _requiredDate(json, 'date', scope: scope),
+      title: _optionalText(json['title']),
+      grossWeightKg:
+          _optionalNonNegativeNumber(json['grossWeightKg'], scope: scope) ?? 0,
+      netWeightKg:
+          _optionalNonNegativeNumber(json['netWeightKg'], scope: scope) ?? 0,
+    );
+  }
+}
+
 class BusinessDataset {
   const BusinessDataset({
     required this.version,
@@ -1237,6 +1278,7 @@ class BusinessDataset {
     required this.factorySales,
     required this.cheques,
     required this.rawJson,
+    this.missingAmountEntries = const [],
   });
 
   static const supportedVersion = 1;
@@ -1258,6 +1300,7 @@ class BusinessDataset {
   final FactorySales factorySales;
   final List<Cheque> cheques;
   final String rawJson;
+  final List<MissingAmountEntry> missingAmountEntries;
 
   int get totalReceivable =>
       customers.fold(0, (sum, item) => sum + item.balance);
@@ -1334,6 +1377,15 @@ class BusinessDataset {
             .map((item) => Cheque.fromJson(_asMap(item, scope: 'چک')))
             .toList(growable: false);
 
+    final missingAmountEntries =
+        _optionalList(json['missingAmountEntries'], scope: 'ردیف‌های نبود مبلغ')
+            .map(
+              (item) => MissingAmountEntry.fromJson(
+                _asMap(item, scope: 'ردیف نبود مبلغ'),
+              ),
+            )
+            .toList(growable: false);
+
     return BusinessDataset(
       version: version,
       exportedAt: _requiredDate(json, 'exportedAt', scope: 'ریشه فایل'),
@@ -1350,6 +1402,7 @@ class BusinessDataset {
       factorySales: FactorySales.fromJson(json['factorySales']),
       cheques: cheques,
       rawJson: source,
+      missingAmountEntries: missingAmountEntries,
     );
   }
 }

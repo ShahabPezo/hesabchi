@@ -100,15 +100,18 @@ class PriceCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // اول اسم (درشت)، بعد نوع بار (کوچک‌تر)، بعد تاریخ به‌روزرسانی.
                   Text(
-                    item.title,
+                    item.sku.isEmpty ? item.id : item.sku,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    item.sku.isEmpty ? item.id : item.sku,
+                    item.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.bodySmall
                         ?.copyWith(color: AppColors.mutedText),
                   ),

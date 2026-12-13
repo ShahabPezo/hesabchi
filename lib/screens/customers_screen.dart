@@ -164,7 +164,15 @@ class CustomerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final warn = customer.hasMissingAmount;
+    final theme = Theme.of(context);
     return Card(
+      color: warn
+          ? Color.alphaBlend(
+              AppColors.danger.withValues(alpha: 0.10),
+              theme.cardTheme.color ?? theme.colorScheme.surface,
+            )
+          : null,
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
         onTap: () => Navigator.of(context).push(
@@ -212,6 +220,16 @@ class CustomerCard extends StatelessWidget {
                     style: Theme.of(context).textTheme.labelLarge
                         ?.copyWith(color: _balanceColor(customer.balance)),
                   ),
+                  if (warn) ...[
+                    const SizedBox(height: 3),
+                    Text(
+                      'نبود مبلغ داره',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: AppColors.danger,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
                 ],
               ),
               const SizedBox(width: 4),

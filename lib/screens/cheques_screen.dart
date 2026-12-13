@@ -71,7 +71,8 @@ class _ChequesScreenState extends State<ChequesScreen>
     final active = filtered.where((c) => !isChequeOverdue(c, today)).toList();
     // «نزدیک به سررسید»: روی همه‌ی چک‌های فعال، مستقل از جست‌وجو و فیلتر.
     final now = DateTime.now();
-    final nearDueCount = allCheques.where((c) => isChequeNearDue(c, now)).length;
+    final nearDue = allCheques.where((c) => isChequeNearDue(c, now)).toList();
+    final nearDueAmount = nearDue.fold<int>(0, (sum, c) => sum + c.amount);
 
     return Column(
       children: [
@@ -120,7 +121,7 @@ class _ChequesScreenState extends State<ChequesScreen>
             onSelectionChanged: (s) => setState(() => _filter = s.first),
           ),
         ),
-        _NearDueBanner(count: nearDueCount),
+        _NearDueBanner(count: nearDue.length, amount: nearDueAmount),
         TabBar(
           controller: _tabController,
           tabs: [
@@ -169,28 +170,47 @@ class _ChequesScreenState extends State<ChequesScreen>
 }
 
 class _NearDueBanner extends StatelessWidget {
-  const _NearDueBanner({required this.count});
+  const _NearDueBanner({required this.count, required this.amount});
 
   final int count;
+  final int amount;
 
   @override
   Widget build(BuildContext context) {
     final color = count > 0 ? AppColors.danger : AppColors.mutedText;
+    final style = Theme.of(
+      context,
+    ).textTheme.bodySmall?.copyWith(color: color, fontWeight: FontWeight.w600);
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.schedule_outlined, size: 16, color: color),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Text(
-              'نزدیک به سررسید (تا ۷ روز آینده): '
-              '${toPersianDigits(count.toString())} چک',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: color,
-                fontWeight: FontWeight.w600,
+          Row(
+            children: [
+              Icon(Icons.schedule_outlined, size: 16, color: color),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  'نزدیک به سررسید (تا ۷ روز آینده): '
+                  '${toPersianDigits(count.toString())} چک',
+                  style: style,
+                ),
               ),
-            ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              Icon(Icons.payments_outlined, size: 16, color: color),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  'مبلغ نزدیک به سررسید (تا ۷ روز آینده): ${formatMoney(amount)}',
+                  style: style,
+                ),
+              ),
+            ],
           ),
         ],
       ),

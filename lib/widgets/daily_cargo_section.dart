@@ -54,9 +54,28 @@ class DailyCargoSection extends StatelessWidget {
     return DropdownButtonFormField<int>(
       key: ValueKey('daily_${label}_$value'),
       initialValue: value,
-      decoration: InputDecoration(labelText: label),
+      isExpanded: true,
+      isDense: true,
+      iconSize: 20,
+      decoration: InputDecoration(
+        labelText: label,
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 10,
+          vertical: 12,
+        ),
+      ),
       items: options
-          .map((item) => DropdownMenuItem(value: item, child: Text(text(item))))
+          .map(
+            (item) => DropdownMenuItem(
+              value: item,
+              child: Text(
+                text(item),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          )
           .toList(growable: false),
       onChanged: (selected) {
         if (selected != null) onChanged(selected);
@@ -70,6 +89,7 @@ class DailyCargoSection extends StatelessWidget {
       day: day,
       invoices: dataset.invoices,
       storeEntries: dataset.storeStatus.cargoEntries,
+      missingEntries: dataset.missingAmountEntries,
     );
     final currentYear = Jalali.now().year;
     final years = List<int>.generate(
@@ -95,6 +115,7 @@ class DailyCargoSection extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
+                      flex: 3,
                       child: _dropdown(
                         label: 'روز',
                         value: day.day,
@@ -106,9 +127,9 @@ class DailyCargoSection extends StatelessWidget {
                         onChanged: (value) => _change(dayOfMonth: value),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 8),
                     Expanded(
-                      flex: 2,
+                      flex: 4,
                       child: _dropdown(
                         label: 'ماه',
                         value: day.month,
@@ -117,9 +138,9 @@ class DailyCargoSection extends StatelessWidget {
                         onChanged: (value) => _change(month: value),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 8),
                     Expanded(
-                      flex: 2,
+                      flex: 4,
                       child: _dropdown(
                         label: 'سال',
                         value: day.year,
@@ -146,66 +167,59 @@ class DailyCargoSection extends StatelessWidget {
                   ),
                 ],
                 const Divider(height: 28),
-                if (!status.hasData)
-                  Text(
-                    'داده‌ای ثبت نشده',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.mutedText,
-                    ),
-                  )
-                else ...[
-                  _DailyLine(
-                    label: 'وزن بار فروشگاه',
-                    value: formatWeight(status.storeWeight),
-                    color: AppColors.primary,
-                  ),
-                  const SizedBox(height: 10),
-                  _DailyLine(
-                    label: 'وزن ناخالص مشتری',
-                    value: formatWeight(status.customerGross),
-                    color: AppColors.primary,
-                  ),
-                  const SizedBox(height: 10),
-                  _DailyLine(
-                    label: 'وزن خالص مشتری',
-                    value: formatWeight(status.customerNet),
-                    color: AppColors.primary,
-                  ),
-                  const SizedBox(height: 10),
-                  _DailyLine(
-                    label: 'جمع رطوبت کسرشده',
-                    value: formatWeight(status.moisture),
-                    color: AppColors.warning,
-                  ),
-                  const SizedBox(height: 10),
-                  _DailyLine(
-                    label: 'مبلغ بار',
-                    value: formatMoney(status.cargoAmount),
-                    color: AppColors.success,
-                  ),
-                  const SizedBox(height: 10),
-                  _DailyLine(
-                    label: 'فی میانگین مشتری (هر کیلو)',
-                    value: formatMoney(status.avgPrice.round()),
-                    color: AppColors.success,
-                  ),
-                  const SizedBox(height: 10),
-                  _DailyLine(
-                    label: 'مجموع وزن روز',
-                    value: formatWeight(status.totalWeight),
-                    color: AppColors.primary,
-                    emphasized: true,
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'محاسبه از '
-                    '${toPersianDigits(status.customerInvoiceCount.toString())} '
-                    'فاکتور ورود کارتن مشتری و '
-                    '${toPersianDigits(status.storeEntryCount.toString())} '
-                    'ورود کارتن فروشگاه',
-                    style: mutedStyle,
-                  ),
-                ],
+                _DailyLine(
+                  label: 'بار فروشگاهی',
+                  value: formatWeight(status.storeWeight),
+                  color: AppColors.primary,
+                ),
+                const SizedBox(height: 10),
+                _DailyLine(
+                  label: 'بار ناخالص مشتری',
+                  value: formatWeight(status.customerGross),
+                  color: AppColors.primary,
+                ),
+                const SizedBox(height: 10),
+                _DailyLine(
+                  label: 'بار خالص مشتری',
+                  value: formatWeight(status.customerNet),
+                  color: AppColors.primary,
+                ),
+                const SizedBox(height: 10),
+                _DailyLine(
+                  label: 'درصد کسر بار',
+                  value: formatPercent(status.deductionPercentRounded),
+                  color: AppColors.warning,
+                ),
+                const SizedBox(height: 10),
+                _DailyLine(
+                  label: 'مبلغ بار مشتری',
+                  value: formatMoney(status.cargoAmount),
+                  color: AppColors.success,
+                ),
+                const SizedBox(height: 10),
+                _DailyLine(
+                  label: 'فی بار مشتری',
+                  value: formatDirectToman(status.avgPriceToman.round()),
+                  color: AppColors.success,
+                ),
+                const SizedBox(height: 10),
+                _DailyLine(
+                  label: 'مجموع بار (فروشگاهی+مشتری)',
+                  value: formatWeight(status.totalWeight),
+                  color: AppColors.primary,
+                  emphasized: true,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'محاسبه از '
+                  '${toPersianDigits(status.customerInvoiceCount.toString())} '
+                  'فاکتور، '
+                  '${toPersianDigits(status.missingEntryCount.toString())} '
+                  'ردیف «نبود مبلغ» و '
+                  '${toPersianDigits(status.storeEntryCount.toString())} '
+                  'ورود فروشگاه',
+                  style: mutedStyle,
+                ),
               ],
             ),
           ),
@@ -233,14 +247,18 @@ class _DailyLine extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          label,
-          style: Theme.of(
-            context,
-          ).textTheme.bodyMedium?.copyWith(color: AppColors.mutedText),
+        Expanded(
+          flex: 3,
+          child: Text(
+            label,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: AppColors.mutedText),
+          ),
         ),
         const SizedBox(width: 8),
         Flexible(
+          flex: 2,
           child: Text(
             value,
             textAlign: TextAlign.end,

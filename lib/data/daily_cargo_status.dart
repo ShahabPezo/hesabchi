@@ -2,9 +2,19 @@ import 'package:shamsi_date/shamsi_date.dart';
 
 import 'models.dart';
 
-/// عنوان آیتم فاکتور مشتری برای «ورود کارتن مشتری». ممکن است پسوندی مثل
-/// « - کیفیت» هم داشته باشد، پس با پیشوند مقایسه می‌شود.
+/// عنوان «ورود کارتن مشتری» (پیش از نرمال‌سازی ی/ک).
 const dailyCustomerCartonTitle = 'ورود کارتن مشتری';
+
+// متن‌های HCH فارسی‌سازی (ی/ک) شده‌اند؛ هر دو طرف مقایسه نرمال می‌شوند.
+String _normalizeFa(String text) =>
+    text.replaceAll('\u064A', '\u06CC').replaceAll('\u0643', '\u06A9').trim();
+
+/// عنوان دقیقاً «ورود کارتن مشتری» یا «ورود کارتن مشتری - <کیفیت>» است.
+bool isCustomerCartonTitle(String title) {
+  final base = _normalizeFa(dailyCustomerCartonTitle);
+  final value = _normalizeFa(title);
+  return value == base || value.startsWith('$base - ');
+}
 
 /// وضعیت روزانه‌ی کارتن برای یک روز (هم‌سان بخش «وضعیت روزانه کارتن» ویندوز).
 class DailyCargoStatus {
@@ -12,46 +22,54 @@ class DailyCargoStatus {
     required this.storeWeight,
     required this.customerGross,
     required this.customerNet,
-    required this.moisture,
+    required this.deductionPercent,
     required this.cargoAmount,
-    required this.avgPrice,
+    required this.avgPriceToman,
     required this.totalWeight,
     required this.customerInvoiceCount,
+    required this.missingEntryCount,
     required this.storeEntryCount,
   });
 
-  /// جمع وزن خالص «ورود کارتن فروشگاه».
+  /// بار فروشگاهی: جمع وزن خالص «ورود کارتن فروشگاه».
   final num storeWeight;
 
-  /// جمع وزن ناخالص «ورود کارتن مشتری».
+  /// بار ناخالص مشتری (فاکتورها + ردیف‌های «نبود مبلغ»).
   final num customerGross;
 
-  /// جمع وزن خالص «ورود کارتن مشتری».
+  /// بار خالص مشتری (فاکتورها + ردیف‌های «نبود مبلغ»).
   final num customerNet;
 
-  /// رطوبت کسرشده = ناخالص − خالص (فقط روی آیتم‌هایی که وزن ناخالص دارند).
-  final num moisture;
+  /// درصد کسر بار = (ناخالص − خالص) ÷ ناخالص × ۱۰۰ (اگر ناخالص صفر بود ۰).
+  final double deductionPercent;
 
-  /// جمع مبلغ بار «ورود کارتن مشتری» (هم‌واحد با مبالغ فاکتور).
+  /// مبلغ بار مشتری: جمع `total` فاکتورها، هم‌واحد با مبالغ HCH (ریال).
   final int cargoAmount;
 
-  /// فی میانگین = مبلغ بار ÷ وزن خالص مشتری (اگر وزن صفر بود ۰).
-  final double avgPrice;
+  /// فی بار مشتری به **تومان** بر کیلو (اگر وزن خالص صفر بود ۰).
+  final double avgPriceToman;
 
-  /// وزن بار فروشگاه + وزن خالص مشتری.
+  /// مجموع بار = بار فروشگاهی + بار خالص مشتری.
   final num totalWeight;
 
   final int customerInvoiceCount;
+  final int missingEntryCount;
   final int storeEntryCount;
 
-  bool get hasData => customerInvoiceCount > 0 || storeEntryCount > 0;
+  /// درصد کسر با یک رقم اعشار (مثل ۹٫۶).
+  double get deductionPercentRounded => (deductionPercent * 10).round() / 10;
+
+  bool get hasData =>
+      customerInvoiceCount > 0 || missingEntryCount > 0 || storeEntryCount > 0;
 }
 
 DailyCargoStatus computeDailyCargoStatus({
   required Iterable<Invoice> invoices,
   required Iterable<StoreCargoEntry> storeEntries,
   required Jalali day,
+  Iterable<MissingAmountEntry> missingEntries = const [],
 }) {
+  // HCH تاریخ را میلادی می‌دهد؛ فقط روز/ماه/سال مقایسه می‌شود (بدون منطقه‌ی زمانی).
   final target = day.toDateTime();
   bool sameDay(DateTime date) =>
       date.year == target.year &&
@@ -68,35 +86,36 @@ DailyCargoStatus computeDailyCargoStatus({
 
   num gross = 0;
   num net = 0;
-  num moisture = 0;
   var amount = 0;
   var invoiceCount = 0;
   for (final invoice in invoices) {
     if (!sameDay(invoice.issuedAt)) continue;
-    var counted = false;
-    for (final item in invoice.items) {
-      if (!item.title.trim().startsWith(dailyCustomerCartonTitle)) continue;
-      counted = true;
-      net += item.quantity;
-      amount += item.total;
-      final itemGross = item.grossWeight;
-      if (itemGross != null) {
-        gross += itemGross;
-        moisture += itemGross - item.quantity;
-      }
-    }
-    if (counted) invoiceCount++;
+    final item = invoice.items.first;
+    if (!isCustomerCartonTitle(item.title)) continue;
+    gross += item.grossWeight ?? 0;
+    net += item.quantity;
+    amount += invoice.total;
+    invoiceCount++;
+  }
+
+  var missingCount = 0;
+  for (final entry in missingEntries) {
+    if (!sameDay(entry.date) || !isCustomerCartonTitle(entry.title)) continue;
+    gross += entry.grossWeightKg;
+    net += entry.netWeightKg;
+    missingCount++;
   }
 
   return DailyCargoStatus(
     storeWeight: storeWeight,
     customerGross: gross,
     customerNet: net,
-    moisture: moisture,
+    deductionPercent: gross > 0 ? (gross - net) / gross * 100 : 0.0,
     cargoAmount: amount,
-    avgPrice: net > 0 ? amount / net : 0.0,
+    avgPriceToman: net > 0 ? (amount / 10) / net : 0.0,
     totalWeight: storeWeight + net,
     customerInvoiceCount: invoiceCount,
+    missingEntryCount: missingCount,
     storeEntryCount: storeCount,
   );
 }
