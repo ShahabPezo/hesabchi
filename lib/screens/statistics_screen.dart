@@ -31,12 +31,6 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
       return ListView(
         padding: const EdgeInsets.fromLTRB(20, 28, 20, 32),
         children: [
-          DailyCargoSection(
-            dataset: data,
-            day: dailyDay,
-            onDayChanged: (value) => setState(() => _dailyDay = value),
-          ),
-          const SizedBox(height: 20),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(24),
@@ -78,6 +72,12 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                 ],
               ),
             ),
+          ),
+          const SizedBox(height: 24),
+          DailyCargoSection(
+            dataset: data,
+            day: dailyDay,
+            onDayChanged: (value) => setState(() => _dailyDay = value),
           ),
         ],
       );
