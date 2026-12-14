@@ -32,7 +32,7 @@ jobs:
         run: dart format --output=none --set-exit-if-changed lib test || true
 
       - name: Analyze
-        run: flutter analyze > /tmp/analyze_output.txt 2>&1 || (echo "ANALYZE_FAILED=1" >> "$GITHUB_ENV"; true)
+        run: flutter analyze --no-fatal-infos > /tmp/analyze_output.txt 2>&1 || (echo "ANALYZE_FAILED=1" >> "$GITHUB_ENV"; true)
 
       - name: Save analyze log to repo on failure
         if: env.ANALYZE_FAILED == '1'

@@ -6,7 +6,7 @@ Map<String, dynamic> _customer({Object? hasMissingAmount}) => {
   'name': 'رضا',
   'balance': 123000,
   'updatedAt': '2026-10-20T10:00:00',
-  if (hasMissingAmount != null) 'hasMissingAmount': hasMissingAmount,
+  'hasMissingAmount': ?hasMissingAmount,
 };
 
 void main() {
