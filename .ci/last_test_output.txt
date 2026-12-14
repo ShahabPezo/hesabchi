@@ -1,28 +1,118 @@
-Analyzing hesabchi...                                           
 
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/app_theme.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/main.dart:3:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/cheques_screen.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/customer_directory_screen.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/customers_screen.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/employee_salary_screen.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/factory_sales_screen.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/home_screen.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/invoices_screen.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/main_shell.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/prices_screen.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/settings_screen.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/statistics_screen.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/screens/store_status_screen.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/state/app_controller.dart:5:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/widgets/cheque_history_sheet.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/widgets/daily_cargo_section.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/widgets/invoice_detail_sheet.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/widgets/jalali_date_field.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/widgets/store_cargo_detail_sheet.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/widgets/token_dialog.dart:1:1 • deprecated_member_use
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/widgets/ui_components.dart:1:1 • deprecated_member_use
-   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • test/missing_amount_model_test.dart:9:3 • use_null_aware_elements
-   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test/widget_test.dart:1:1 • deprecated_member_use
+::group::✅ Passing tests
+✅ /home/runner/work/hesabchi/hesabchi/test/employee_salary_test.dart: فرمول حقوق و تسویه بازه جلالی عین داده راهنما محاسبه می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/employee_salary_test.dart: رکورد یک روز پیش از ابتدای بازه برای حقوق و تسویه معتبر است
+✅ /home/runner/work/hesabchi/hesabchi/test/employee_salary_test.dart: مانده صفرِ فاقد تاریخ تسویه از HCH قدیمی معتبر می‌ماند
+✅ /home/runner/work/hesabchi/hesabchi/test/employee_salary_test.dart: دوره متنی واریزی HCH قدیمی ویندوز به عدد canonical تبدیل می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/employee_salary_test.dart: تا انتخاب کامل کارمند و بازه، محاسبه صفر باقی می‌ماند
+✅ /home/runner/work/hesabchi/hesabchi/test/daily_cargo_status_test.dart: هفت عدد روز مثل ویندوز حساب می‌شود (با ردیف نبود مبلغ)
+✅ /home/runner/work/hesabchi/hesabchi/test/daily_cargo_status_test.dart: تطبیق عنوان: پسوند « - کیفیت» بله، ادامه‌ی بی‌جداکننده خیر
+✅ /home/runner/work/hesabchi/hesabchi/test/daily_cargo_status_test.dart: ی و ک عربی در عنوان نرمال می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/daily_cargo_status_test.dart: روز بدون داده: همه صفر و بدون تقسیم بر صفر
+✅ /home/runner/work/hesabchi/hesabchi/test/daily_cargo_status_test.dart: فقط ردیف نبود مبلغ: وزن شمرده می‌شود و مبلغ صفر می‌ماند
+✅ /home/runner/work/hesabchi/hesabchi/test/daily_cargo_status_test.dart: فاکتور بدون وزن ناخالص: درصد کسر صفر است (نه منفی)
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: داده نسخه یک معتبر تحلیل و نگهداری می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: بازه فاکتورها از کلید scope فایل HCH خوانده می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: تب خانه با فایل قدیمی بدون scope رندر می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: تب خانه با فایل بازه‌دار بدون توقف رندر می‌کند
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: داده وضعیت ماهانه HCH خوانده و بر اساس ماه مرتب می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: تب آمار برای فایل HCH قدیمی حالت خالی سازگار نشان می‌دهد
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: تب آمار جدیدترین ماه و مشتری برتر را رندر می‌کند
+::endgroup::
+::group::❌ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: آمار و گزینه‌های منوی بیشتر در دسترس‌اند (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "داده‌ای برای آمار ماهانه موجود نیست": []>
+   Which: means none were found but one was expected
 
-24 issues found. (ran in 6.2s)
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/runner/work/hesabchi/hesabchi/test/widget_test.dart:141:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/runner/work/hesabchi/hesabchi/test/widget_test.dart line 141
+The test description was:
+  آمار و گزینه‌های منوی بیشتر در دسترس‌اند
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: آمار و گزینه‌های منوی بیشتر در دسترس‌اند
+
+::endgroup::
+::group::✅ Passing tests
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: داده اختیاری حقوق افراد HCH خوانده می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: فیلدهای اختیاری hireDate/terminationDate کارمند خوانده می‌شوند
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: تاریخ پایان بازه بعد از پایان همکاری محدود می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: تاریخ شروع بازه قبل از شروع همکاری محدود می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: بازه‌ی داخل محدوده‌ی همکاری بدون تغییر باقی می‌ماند
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: نبود hireDate/terminationDate هیچ محدودیتی اعمال نمی‌کند
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: صفحه حقوق افراد برای HCH قدیمی بدون داده کرش نمی‌کند
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: تنظیمات با داده پاک‌شده رندر خطرناک ندارد
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: نسخه پشتیبانی‌نشده با خطای قابل فهم رد می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: نسخه ۲ فایل بدون خطا پردازش می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: داده اختیاری فروش به کارخانه‌ها HCH خوانده می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: نبود فروش به کارخانه‌ها در HCH قدیمی خطا ایجاد نمی‌کند
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: صفحه فروش به کارخانه‌ها برای HCH قدیمی بدون داده کرش نمی‌کند
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: صفحه فروش به کارخانه‌ها وضعیت کارخانه و تریلی‌ها را نشان می‌دهد
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: لمس ردیف راننده در فروش به کارخانه‌ها به صفحه جزئیات فاکتورها می‌رود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: داده اختیاری وضعیت فروشگاه‌ها HCH خوانده می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: نبود وضعیت فروشگاه‌ها در HCH قدیمی خطا ایجاد نمی‌کند
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: صفحه وضعیت فروشگاه‌ها برای HCH قدیمی بدون داده کرش نمی‌کند
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: صفحه وضعیت فروشگاه‌ها فاکتور ورود کارتن را نشان می‌دهد
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: گروگذاری فاکتور برای هر مشتری در دفترچه مشتریان محاسبه می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: فیلد اختیاری grossWeight آیتم فاکتور خوانده می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: نبود grossWeight در فایل قدیمی خطا ایجاد نمی‌کند
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: فیلد اختیاری phones مشتری خوانده می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: نبود phones در فایل قدیمی از phone تکی ساخته می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: دفترچه مشتریان مشتری بدون فاکتور را هم نشان می‌دهد
+✅ /home/runner/work/hesabchi/hesabchi/test/widget_test.dart: فاکتور با مشتری ناشناخته رد می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/cheque_overdue_test.dart: سررسید گذشته (بدون فیلتر وضعیت) سررسید قبل از امروز: سررسید گذشته است
+✅ /home/runner/work/hesabchi/hesabchi/test/cheque_overdue_test.dart: سررسید گذشته (بدون فیلتر وضعیت) سررسیدِ خودِ امروز و آینده هنوز نگذشته است
+✅ /home/runner/work/hesabchi/hesabchi/test/cheque_overdue_test.dart: سررسید گذشته (بدون فیلتر وضعیت) وضعیت اثری ندارد؛ حتی چک پاس‌شده با سررسید گذشته
+✅ /home/runner/work/hesabchi/hesabchi/test/cheque_overdue_test.dart: سررسید گذشته (بدون فیلتر وضعیت) چک بدون تاریخ سررسید سررسید گذشته نیست
+✅ /home/runner/work/hesabchi/hesabchi/test/cheque_overdue_test.dart: نزدیک به سررسید (۰ تا ۷ روز، فقط چک فعال) تعداد روز تا سررسید درست محاسبه می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/cheque_overdue_test.dart: نزدیک به سررسید (۰ تا ۷ روز، فقط چک فعال) امروز تا هفت روز بعد (هر دو سر شامل) نزدیک به سررسید است
+✅ /home/runner/work/hesabchi/hesabchi/test/cheque_overdue_test.dart: نزدیک به سررسید (۰ تا ۷ روز، فقط چک فعال) چک گذشته نزدیک به سررسید نیست
+✅ /home/runner/work/hesabchi/hesabchi/test/cheque_overdue_test.dart: نزدیک به سررسید (۰ تا ۷ روز، فقط چک فعال) چک دریافتی و صادره هر دو شمرده می‌شوند
+✅ /home/runner/work/hesabchi/hesabchi/test/cheque_overdue_test.dart: نزدیک به سررسید (۰ تا ۷ روز، فقط چک فعال) چک غیرفعال (پاس‌شده، برگشتی، تنزیل‌شده) شمرده نمی‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/cheque_overdue_test.dart: نزدیک به سررسید (۰ تا ۷ روز، فقط چک فعال) تاریخ خالی یا نامعتبر خطا نمی‌دهد
+✅ /home/runner/work/hesabchi/hesabchi/test/cheque_overdue_test.dart: تاریخچه‌ی چک چک‌های هم‌شماره به ترتیب تاریخ فاکتور و بعد شناسه می‌آیند
+✅ /home/runner/work/hesabchi/hesabchi/test/cheque_overdue_test.dart: تاریخچه‌ی چک چک بدون شماره فقط خودش را برمی‌گرداند
+✅ /home/runner/work/hesabchi/hesabchi/test/cheque_overdue_test.dart: مهاجرت نام وضعیت‌ها نام‌های قدیمی به نام جدید تبدیل می‌شوند
+✅ /home/runner/work/hesabchi/hesabchi/test/cheque_overdue_test.dart: مهاجرت نام وضعیت‌ها «ثبت شده برای ما» در چک صادره می‌شود «ثبت شده برای دیگری»
+✅ /home/runner/work/hesabchi/hesabchi/test/cheque_overdue_test.dart: مهاجرت نام وضعیت‌ها نام‌های جدید و ناشناخته دست‌نخورده می‌مانند
+✅ /home/runner/work/hesabchi/hesabchi/test/github_sync_zip_test.dart: متادیتای زیپ: فایل دانلود، آنزیپ و با SHA-256 تطبیق داده می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/github_sync_zip_test.dart: SHA-256 نادرست: خطای داده‌ی خراب و بدون ذخیره‌ی چیزی
+✅ /home/runner/work/hesabchi/hesabchi/test/github_sync_zip_test.dart: اگر بار اول زیپ ناسازگار بود، یک بار با پارامتر تصادفی دوباره می‌خواند
+✅ /home/runner/work/hesabchi/hesabchi/test/github_sync_zip_test.dart: متادیتای زیپ با مسیر غیرمجاز رد می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/factory_sales_test.dart: FactoryStatusResult جمع وزن‌ها و مبلغ‌ها به‌درستی محاسبه می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/factory_sales_test.dart: FactoryStatusResult فی میانگین اولیه و نهایی درست حساب می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/factory_sales_test.dart: FactoryStatusResult وزن خالص صفر باعث تقسیم‌بر‌صفر نمی‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/factory_sales_test.dart: FactoryStatusResult ردیف کرایه راننده تریلی از حساب کارخانه کنار گذاشته می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/factory_sales_test.dart: FactoryStatusResult حساب قبلی راننده‌ی تریلی از حساب کارخانه کنار گذاشته می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/factory_sales_test.dart: FactoryStatusResult حساب قبلیِ غیرمرتبط با راننده‌ی تریلی در حساب کارخانه می‌ماند
+✅ /home/runner/work/hesabchi/hesabchi/test/factory_sales_test.dart: FactoryStatusResult واریزی کارخانه با قدرمطلق جمع می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/factory_sales_test.dart: FactoryStatusResult درصد کسر از بار به‌درستی محاسبه می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/factory_sales_test.dart: FactoryStatusResult وزن ناخالص صفر باعث خطای تقسیم‌بر‌صفر در درصد کسر نمی‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/factory_sales_test.dart: TrailerStatusResult تعداد تریلی همه‌ی سفرهای خروج را می‌شمارد حتی بدون کرایه
+✅ /home/runner/work/hesabchi/hesabchi/test/factory_sales_test.dart: TrailerStatusResult پرداختی و حساب قبلی راننده از کل entries محاسبه می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/factory_sales_test.dart: TrailerStatusResult بازه‌ی تاریخ روی پرداختی/حساب قبلی راننده هم اعمال می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/missing_amount_model_test.dart: hasMissingAmount مشتری true در فایل جدید خوانده می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/missing_amount_model_test.dart: hasMissingAmount مشتری false در فایل جدید
+✅ /home/runner/work/hesabchi/hesabchi/test/missing_amount_model_test.dart: hasMissingAmount مشتری نبود کلید (HCH قدیمی) false فرض می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/missing_amount_model_test.dart: ردیف نبود مبلغ همه‌ی فیلدها خوانده می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/missing_amount_model_test.dart: ردیف نبود مبلغ وزن‌های خالی صفر فرض می‌شوند و خطا نمی‌دهند
+✅ /home/runner/work/hesabchi/hesabchi/test/github_sync_test.dart: متادیتا و HCH جدید GitHub دریافت و اعتبارسنجی اندازه می‌شوند
+✅ /home/runner/work/hesabchi/hesabchi/test/github_sync_test.dart: اگر خروجی GitHub جدیدتر نباشد، HCH کامل دریافت نمی‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/github_sync_test.dart: خطای شبکه GitHub به خطای کنترل‌شده تبدیل می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/github_sync_test.dart: HCH جدید فقط پس از اعتبارسنجی کامل جایگزین snapshot قبلی می‌شود
+✅ /home/runner/work/hesabchi/hesabchi/test/github_sync_test.dart: HCH نامعتبر دریافت‌شده، snapshot قبلی گوشی را تغییر نمی‌دهد
+::endgroup::
+
+::error::85 tests passed, 1 failed.
