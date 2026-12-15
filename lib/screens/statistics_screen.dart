@@ -73,12 +73,6 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
               ),
             ),
           ),
-          const SizedBox(height: 24),
-          DailyCargoSection(
-            dataset: data,
-            day: dailyDay,
-            onDayChanged: (value) => setState(() => _dailyDay = value),
-          ),
         ],
       );
     }
