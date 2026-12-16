@@ -135,10 +135,15 @@ void main() {
 
   testWidgets('آمار و گزینه‌های منوی بیشتر در دسترس‌اند', (tester) async {
     await _pumpShell(tester, validJson);
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('آمار'));
     await tester.pumpAndSettle();
-    expect(find.text('داده‌ای برای آمار ماهانه موجود نیست'), findsOneWidget);
+    expect(
+      find.text('داده‌ای برای آمار ماهانه موجود نیست'),
+      findsOneWidget,
+      reason: _screenInfo(tester),
+    );
 
     await tester.tap(find.text('بیشتر'));
     await tester.pumpAndSettle();
@@ -741,4 +746,19 @@ class _DatasetController extends AppController {
 
   @override
   BusinessDataset? get dataset => _testDataset;
+}
+
+/// برای تشخیص: اگر یک تست پوسته شکست خورد، گزارش می‌دهد کدام تب انتخاب است
+/// و چه متن‌هایی روی صفحه ساخته شده‌اند.
+String _screenInfo(WidgetTester tester) {
+  final bars = find.byType(NavigationBar).evaluate();
+  final index = bars.isEmpty
+      ? 'NavigationBar پیدا نشد'
+      : '${(bars.first.widget as NavigationBar).selectedIndex}';
+  final texts = tester
+      .widgetList<Text>(find.byType(Text, skipOffstage: false))
+      .map((text) => text.data ?? text.textSpan?.toPlainText() ?? '')
+      .where((text) => text.isNotEmpty)
+      .join(' | ');
+  return 'DIAG تب انتخاب‌شده=$index ؛ متن‌های روی صفحه: $texts';
 }
