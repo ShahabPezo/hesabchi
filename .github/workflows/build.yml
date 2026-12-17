@@ -72,6 +72,7 @@ jobs:
           HESABCHI_GITHUB_READER_TOKEN: ${{ secrets.HESABCHI_GITHUB_READER_TOKEN }}
         run: |
           flutter build apk --debug \
+            --android-skip-build-dependency-validation \
             --dart-define=HESABCHI_GITHUB_READER_TOKEN="$HESABCHI_GITHUB_READER_TOKEN"
 
       - name: Rename APK with version
